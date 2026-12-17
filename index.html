@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a0f">
+<meta name="description" content="FOOTBALL CAREER SIMULATOR — THE LEGEND. Симулятор футбольной карьеры: клубы, трансферы, 2D-матчи, сборная, соцсети, личная жизнь и тренерский режим.">
+<title>THE LEGEND — футбольная карьера</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     START
+============================================================ -->
+<div id="start-screen" class="start-screen">
+  <div class="start-noise"></div>
+  <header class="start-nav">
+    <div class="brand-lockup">
+      <div class="brand-ball">L</div>
+      <div><b>THE LEGEND</b><span>football career simulator</span></div>
+    </div>
+    <div class="start-nav-actions">
+      <button class="btn ghost small" onclick="App.openSaves()">Сохранения</button>
+      <button class="btn primary small" onclick="App.beginCreate()">Новая карьера</button>
+    </div>
+  </header>
+
+  <main class="start-hero">
+    <section class="start-copy">
+      <div class="kicker"><i></i> Сезоны 2013/14 — 2025/26</div>
+      <h1>Стань<br><span>легендой.</span></h1>
+      <p class="lead">Одна карьера. Тысячи решений. Реальные клубы, исторические составы, 2D-матчи, трансферы, сборная, соцсети и жизнь за пределами поля. Начни в академии — закончи в Зале славы.</p>
+      <div class="hero-actions">
+        <button class="btn primary big" onclick="App.beginCreate()">Начать карьеру <span>→</span></button>
+        <button class="btn glass big" onclick="App.openSaves()">Продолжить</button>
+      </div>
+      <div class="hero-feats">
+        <div><b>40</b><span>лиг мира</span></div>
+        <div><b>660</b><span>клубов</span></div>
+        <div><b>2D</b><span>матч-движок</span></div>
+        <div><b>∞</b><span>историй</span></div>
+      </div>
+      <div class="hero-trust"><span class="live-dot"></span> Работает офлайн · сохранения в браузере · GitHub Pages ready</div>
+    </section>
+
+    <section class="start-visual" aria-hidden="true">
+      <div class="pitch-glow"></div>
+      <div class="hero-player-card">
+        <div class="hpc-top"><span class="hpc-badge">LEGEND</span><span class="hpc-pos">CAM</span></div>
+        <div class="hpc-avatar" id="hero-avatar"></div>
+        <div class="hpc-name">ТВОЙ ИГРОК</div>
+        <div class="hpc-club"><span class="mini-crest">★</span> Твой клуб · Сезон 2025/26</div>
+        <div class="hpc-bottom">
+          <div class="hpc-ovr"><b>78</b><span>OVR</span></div>
+          <div class="hpc-stats"><span>POT <b>94</b></span><span>AGE <b>18</b></span></div>
+        </div>
+      </div>
+      <div class="float-card fc-1"><span>⚽</span><div><b>Гол + ассист</b><small>оценка 8.7</small></div></div>
+      <div class="float-card fc-2"><span>🏆</span><div><b>Лига чемпионов</b><small>путь начинается</small></div></div>
+      <div class="float-card fc-3"><span>📈</span><div><b>+12.4M</b><small>подписчиков</small></div></div>
+      <div class="start-pitch-lines"></div>
+    </section>
+  </main>
+
+  <section class="start-bottom">
+    <div class="start-marquee"><div>ТРАНСФЕРЫ · 2D-МАТЧИ · СБОРНАЯ · ЗОЛОТОЙ МЯЧ · ТРЕНЕРСКАЯ КАРЬЕРА · ЛИЧНАЯ ЖИЗНЬ · ИСТОРИЧЕСКИЕ СЕЗОНЫ · THE LEGEND · </div></div>
+    <div class="start-saves" id="start-saves"></div>
+  </section>
+</div>
+
+<!-- ============================================================
+     CREATE
+============================================================ -->
+<div id="create-screen" class="create-screen hidden">
+  <header class="create-nav">
+    <button class="icon-btn" onclick="App.closeCreate()" aria-label="Назад">←</button>
+    <div class="brand-lockup small"><div class="brand-ball">L</div><div><b>THE LEGEND</b><span>создание карьеры</span></div></div>
+    <div class="steps" id="create-steps"><span class="active">1</span><i></i><span>2</span><i></i><span>3</span></div>
+  </header>
+  <main class="create-wrap">
+    <aside class="create-side">
+      <div class="kicker">Новая история</div>
+      <h2>Создай себя.</h2>
+      <p>Имя, страна, позиция, внешность — всё имеет значение. Но главное начнётся на поле.</p>
+      <div class="draft-preview" id="draft-preview"></div>
+      <div class="create-tips">
+        <div><b>01</b><span>Выбери эпоху и клуб</span></div>
+        <div><b>02</b><span>Пройди путь от академии до основы</span></div>
+        <div><b>03</b><span>Стань легендой мирового футбола</span></div>
+      </div>
+    </aside>
+    <section class="create-main">
+      <div id="create-body"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ============================================================
+     APP
+============================================================ -->
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand-lockup"><div class="brand-ball">L</div><div><b>THE LEGEND</b><span>career mode</span></div></div>
+      <button class="icon-btn mobile-only" onclick="App.toggleSidebar(false)">×</button>
+    </div>
+    <div class="side-profile" id="side-profile"></div>
+    <nav class="nav" id="main-nav"></nav>
+    <div class="side-bottom">
+      <button class="nav-item" data-nav="settings" onclick="UI.go('settings')"><span class="nav-ico">⚙</span><span>Настройки</span></button>
+      <button class="nav-item danger" onclick="App.confirmRetire()"><span class="nav-ico">⏻</span><span>Завершить карьеру</span></button>
+    </div>
+  </aside>
+
+  <div class="main" id="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="view" id="view"></main>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav">
+    <button data-nav="hub" onclick="UI.go('hub')"><span>⌂</span><b>Главная</b></button>
+    <button data-nav="matches" onclick="UI.go('matches')"><span>◉</span><b>Матчи</b></button>
+    <button data-nav="transfers" onclick="UI.go('transfers')"><span>⇄</span><b>Трансферы</b></button>
+    <button data-nav="career" onclick="UI.go('career')"><span>★</span><b>Карьера</b></button>
+    <button onclick="App.toggleSidebar(true)"><span>☰</span><b>Ещё</b></button>
+  </nav>
+  <div class="sidebar-scrim" id="sidebar-scrim" onclick="App.toggleSidebar(false)"></div>
+</div>
+
+<!-- ============================================================
+     OVERLAYS
+============================================================ -->
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<div id="match-root"></div>
+
+<script src="assets/data/logos.js"></script>
+<script src="assets/data/squads.js"></script>
+<script src="assets/data/historical.js"></script>
+<script src="assets/data/transfers.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/match.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

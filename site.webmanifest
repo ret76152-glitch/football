@@ -1,0 +1,12 @@
+{
+  "name": "THE LEGEND — Football Career Simulator",
+  "short_name": "THE LEGEND",
+  "description": "Симулятор футбольной карьеры: 2D-матчи, трансферы, еврокубки, сборная, соцсети и личная жизнь.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06090e",
+  "theme_color": "#06090e",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
